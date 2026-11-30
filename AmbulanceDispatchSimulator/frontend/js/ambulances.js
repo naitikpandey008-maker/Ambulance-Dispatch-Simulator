@@ -1,0 +1,5 @@
+const API='http://localhost:8080/api';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const badge=s=>`<span class="status-badge status-${String(s).toLowerCase()}">${esc(s)}</span>`;
+async function loadFleet(){try{const a=await fetch(API+'/ambulances').then(r=>{if(!r.ok)throw Error();return r.json()});document.getElementById('fleetTotal').textContent=a.length;document.getElementById('fleetAvailable').textContent=a.filter(x=>x.status==='AVAILABLE').length;document.getElementById('fleetBusy').textContent=a.filter(x=>x.status==='BUSY').length;document.getElementById('fleetPageRows').innerHTML=a.map(x=>`<tr><td class="unit-code">${esc(x.code)}</td><td>${esc(x.driverName)}</td><td>${Number(x.latitude).toFixed(5)}</td><td>${Number(x.longitude).toFixed(5)}</td><td>${badge(x.status)}</td></tr>`).join('')}catch(e){document.getElementById('fleetPageRows').innerHTML='<tr><td colspan="5">Backend unavailable. Start Spring Boot and refresh.</td></tr>'}}
+document.addEventListener('DOMContentLoaded',loadFleet);

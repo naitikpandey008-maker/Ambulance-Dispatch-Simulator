@@ -1,0 +1,15 @@
+cd /d C:\Users\hp\Desktop\AmbulanceDispatchSimulator\backend
+
+
+
+
+
+
+mvn clean install
+
+
+
+
+
+
+mvn spring-boot:run
